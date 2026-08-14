@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --breakpoint-1000px: 1000px;
+  --breakpoint-800px: 800px;
+  --breakpoint-600px: 600px;
+}
+
+:root {
+  --radius: 1.25rem;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --font-body: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --background: #fff8f5;
+  --foreground: #3e2230;
+  --card: rgba(255, 255, 255, 0.86);
+  --card-foreground: #3e2230;
+  --popover: #fffaf7;
+  --popover-foreground: #3e2230;
+  --primary: #c44f79;
+  --primary-foreground: #fff7fb;
+  --secondary: #ffe6d9;
+  --secondary-foreground: #6b3148;
+  --muted: #fff0ea;
+  --muted-foreground: #8f6471;
+  --accent: #ffe1d5;
+  --accent-foreground: #6b3148;
+  --destructive: #d64d4d;
+  --border: rgba(148, 77, 110, 0.16);
+  --input: rgba(255, 255, 255, 0.92);
+  --ring: rgba(196, 79, 121, 0.36);
+  --surface-rose: #fff2ef;
+  --surface-apricot: #ffe9d8;
+  --surface-blush: #ffdbe4;
+  --surface-plum: #6b3148;
+  --surface-mint: #d9efe8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    font-family: var(--font-body), sans-serif;
+    background-image:
+      radial-gradient(circle at top left, rgba(255, 215, 205, 0.9), transparent 28%),
+      radial-gradient(circle at top right, rgba(255, 230, 198, 0.8), transparent 22%),
+      linear-gradient(180deg, #fff7f2 0%, #fffaf8 32%, #fff3ed 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), serif;
+    letter-spacing: -0.03em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .app-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply rounded-[28px] border border-white/55 bg-white/70 shadow-[0_18px_60px_rgba(149,69,101,0.12)] backdrop-blur-xl;
+  }
+
+  .soft-panel {
+    @apply rounded-[24px] border border-[rgba(148,77,110,0.14)] bg-[rgba(255,255,255,0.72)] shadow-[0_8px_30px_rgba(148,77,110,0.08)];
+  }
+
+  .section-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-[#a56a7f];
+  }
+
+  .headline-balance {
+    text-wrap: balance;
+  }
+}
